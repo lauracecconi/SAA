@@ -439,7 +439,7 @@ export default function App() {
             <InfoCard title="What Parents Need to Know">
               <ul className="space-y-3">
                 {[
-                  ['Pajama Dress Down', 'Santa Shop is a pajama dress-down day! Pajamas do not need to be school spirit wear, but they must be school appropriate.'],
+                  ['Pajama Dress Down', 'Santa Shop is a pajama dress-down day! Any pajamas are welcome. They don\'t need to be St. Aloysius spirit wear, just school appropriate.'],
                   ['Shopping Money', 'Send cash or a check with your son. We recommend budgeting approximately $5–$10 per gift, depending on how many people he plans to shop for.'],
                   ['Shopping Bag', 'Please send a reusable bag for your son to carry his gifts home. A personalized name tag will be provided.'],
                   ['Gift Wrapping', 'Our volunteers will help wrap purchases so gifts are ready to surprise loved ones!'],
