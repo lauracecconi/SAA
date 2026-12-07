@@ -436,38 +436,6 @@ export default function App() {
           </div>
 
           <div className="space-y-4 mt-5">
-            <InfoCard title="Volunteer with Us">
-              <p>
-                Santa Shop is only possible because of our amazing parent volunteers! We'd love your help, whether
-                it's helping our Wildcats shop, wrapping gifts, or lending a hand with setup and cleanup.
-              </p>
-              <p>Grab a spot early. Every volunteer makes the day merrier!</p>
-              <a
-                href={VOLUNTEER_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block mt-1 rounded-xl px-4 py-2 font-extrabold"
-                style={{ background: LIME, color: NAVY }}
-              >
-                Sign up to volunteer →
-              </a>
-            </InfoCard>
-
-            <InfoCard title="About Santa Shop">
-              <p className="font-extrabold text-lg" style={{ color: RED }}>
-                A Little Shopping, A Lot of Christmas Spirit!
-              </p>
-              <p>
-                Our annual St. Aloysius Academy Santa Shop is a beloved tradition where our Wildcats experience the
-                joy of giving by shopping for family, friends, teachers, and even their pets!
-              </p>
-              <p>
-                This year's <strong>Grinchmas — Wildcats in Whoville</strong> will feature a wonderful selection of
-                affordable gifts from our parent-run tables and participating vendors, including Sew Adorable and our
-                returning sportswear vendor.
-              </p>
-            </InfoCard>
-
             <InfoCard title="What Parents Need to Know">
               <ul className="space-y-3">
                 {[
@@ -484,6 +452,21 @@ export default function App() {
                   </li>
                 ))}
               </ul>
+            </InfoCard>
+
+            <InfoCard title="About Santa Shop">
+              <p className="font-extrabold text-lg" style={{ color: RED }}>
+                A Little Shopping, A Lot of Christmas Spirit!
+              </p>
+              <p>
+                Our annual St. Aloysius Academy Santa Shop is a beloved tradition where our Wildcats experience the
+                joy of giving by shopping for family, friends, teachers, and even their pets!
+              </p>
+              <p>
+                This year's <strong>Grinchmas — Wildcats in Whoville</strong> will feature a wonderful selection of
+                affordable gifts from our parent-run tables and participating vendors, including Sew Adorable and our
+                returning sportswear vendor.
+              </p>
             </InfoCard>
 
             <InfoCard title="Ornaments & Photos with Santa">
@@ -510,6 +493,23 @@ export default function App() {
               <p className="text-sm text-slate-600">
                 Parents are welcome to shop with their son during his class time.
               </p>
+            </InfoCard>
+
+            <InfoCard title="Volunteer with Us">
+              <p>
+                Santa Shop is only possible because of our amazing parent volunteers! We'd love your help, whether
+                it's helping our Wildcats shop, wrapping gifts, or lending a hand with setup and cleanup.
+              </p>
+              <p>Grab a spot early. Every volunteer makes the day merrier!</p>
+              <a
+                href={VOLUNTEER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block mt-1 rounded-xl px-4 py-2 font-extrabold"
+                style={{ background: LIME, color: NAVY }}
+              >
+                Sign up to volunteer →
+              </a>
             </InfoCard>
           </div>
 
