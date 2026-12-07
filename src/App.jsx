@@ -385,6 +385,15 @@ export default function App() {
                   <span>
                     <strong style={{ color: NAVY }}>Drop off on Santa Shop day:</strong> send your son's donation in
                     with him on {EVENT_DATE}.
+                    <span className="block mt-2 rounded-xl border border-slate-200 bg-[#FBF8F1] p-3">
+                      <span className="block font-extrabold text-sm tracking-wide" style={{ color: RED }}>
+                        WHAT TO BRING
+                      </span>
+                      <span className="block mt-1">• Bath towels: <strong>gray for boys</strong>, <strong>yellow for girls</strong></span>
+                      <span className="block">• Washcloths to match the towels</span>
+                      <span className="block">• Twin sheets for boys</span>
+                      <span className="block">• Twin sheets for girls</span>
+                    </span>
                   </span>
                 </li>
                 <li className="flex gap-3">
