@@ -32,6 +32,7 @@ const VOLUNTEER_URL = 'https://www.signupgenius.com/go/60B0F4DA4A72FA0F49-676505
 const CONTACT_NAME = 'Laura Cecconi';
 const CONTACT_EMAIL = 'laurateta@gmail.com';
 const ORNAMENT_IMAGE = '/ornament.jpg'; // lives in the /public folder
+const ORNAMENTS_LEFT = 53; // 90 total minus 37 sold (from the Totals tab). Update by hand.
 const WISH_LIST_URL = 'https://www.amazon.com/registries/gl/guest-view/20QSS39CGSTGI';
 
 // Google Form submission endpoint (unchanged from your live setup)
@@ -633,6 +634,12 @@ export default function App() {
       <main className="max-w-2xl mx-auto px-4">
         {/* Pre-sale intro */}
         <section className="-mt-6 relative bg-white rounded-2xl shadow-md border border-slate-200 p-5">
+          <div className="mb-4 rounded-xl px-4 py-3 text-center text-white" style={{ background: RED }}>
+            <p className="saa-display text-2xl leading-tight">
+              Only {ORNAMENTS_LEFT} ornaments left!
+            </p>
+            <p className="text-sm font-bold opacity-90">Order yours before they're gone.</p>
+          </div>
           <p className="text-xs font-extrabold tracking-widest" style={{ color: RED }}>
             PRE-SALE · {EVENT_DATE.toUpperCase()}
           </p>
