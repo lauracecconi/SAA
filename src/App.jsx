@@ -32,7 +32,11 @@ const VOLUNTEER_URL = 'https://www.signupgenius.com/go/60B0F4DA4A72FA0F49-676505
 const CONTACT_NAME = 'Laura Cecconi';
 const CONTACT_EMAIL = 'laurateta@gmail.com';
 const ORNAMENT_IMAGE = '/ornament.jpg'; // lives in the /public folder
-const ORNAMENTS_LEFT = 43; // 90 total minus 47 sold (Totals tab, Dec 8). Update by hand.
+const ORNAMENTS_TOTAL = 90; // how many ornaments we have in all
+const ORNAMENTS_LEFT = 43; // backup number, shown only if the live sheet can't be read
+// Totals tab of "Santa Shop Orders", published to the web as CSV. The site reads "total ornaments" from it.
+const TOTALS_CSV_URL =
+  'https://docs.google.com/spreadsheets/d/e/2PACX-1vR-0OEdxdR5zpuOQeDjp4WKqEXGVX1-RVYWoc-5t8-WTcmkqkw_0UrHgJ-0-7zUBqETMtYxZcJLpQ4c/pub?gid=1438265359&single=true&output=csv';
 const WISH_LIST_URL = 'https://www.amazon.com/registries/gl/guest-view/20QSS39CGSTGI';
 
 // Google Form submission endpoint (unchanged from your live setup)
@@ -106,6 +110,22 @@ export default function App() {
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const [zoom, setZoom] = useState(false);
+  const [ornamentsLeft, setOrnamentsLeft] = useState(ORNAMENTS_LEFT);
+
+  // Live ornament count from the published Totals tab
+  React.useEffect(() => {
+    fetch(TOTALS_CSV_URL, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.text() : Promise.reject()))
+      .then((csv) => {
+        const row = csv
+          .split(/\r?\n/)
+          .map((line) => line.split(','))
+          .find((cells) => cells[0] && cells[0].trim().toLowerCase().replace(/"/g, '') === 'total ornaments');
+        const sold = row ? parseInt(String(row[1]).replace(/[^0-9]/g, ''), 10) : NaN;
+        if (!Number.isNaN(sold)) setOrnamentsLeft(Math.max(0, ORNAMENTS_TOTAL - sold));
+      })
+      .catch(() => {});
+  }, []);
 
   // Simple hash pages: the order form, an info page at #about, and the charity page at #giving
   const pageFromHash = () =>
@@ -645,7 +665,7 @@ export default function App() {
         <section className="-mt-6 relative bg-white rounded-2xl shadow-md border border-slate-200 p-5">
           <div className="mb-4 rounded-xl px-4 py-3 text-center text-white" style={{ background: RED }}>
             <p className="saa-display text-2xl leading-tight">
-              Only {ORNAMENTS_LEFT} ornaments left!
+              Only {ornamentsLeft} ornaments left!
             </p>
             <p className="text-sm font-bold opacity-90">Order yours before they're gone.</p>
           </div>
