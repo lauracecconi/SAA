@@ -32,7 +32,7 @@ const VOLUNTEER_URL = 'https://www.signupgenius.com/go/60B0F4DA4A72FA0F49-676505
 const CONTACT_NAME = 'Laura Cecconi';
 const CONTACT_EMAIL = 'laurateta@gmail.com';
 const ORNAMENT_IMAGE = '/ornament.jpg'; // lives in the /public folder
-const ORNAMENTS_LEFT = 48; // 90 total minus 42 sold (Totals tab, Dec 7). Update by hand.
+const ORNAMENTS_LEFT = 43; // 90 total minus 47 sold (Totals tab, Dec 8). Update by hand.
 const WISH_LIST_URL = 'https://www.amazon.com/registries/gl/guest-view/20QSS39CGSTGI';
 
 // Google Form submission endpoint (unchanged from your live setup)
