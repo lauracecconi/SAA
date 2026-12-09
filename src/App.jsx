@@ -22,6 +22,7 @@ const TEACHERS_BY_GRADE = {
 };
 const GRADE_OPTIONS = Object.keys(TEACHERS_BY_GRADE);
 const ALL_TEACHERS = Object.values(TEACHERS_BY_GRADE);
+const ORDERS_CLOSED = true; // online ordering closed Dec 8, 2026
 const ORNAMENT_PRICE = 25;
 const PHOTO_PRICE = 5;
 const VENMO_HANDLE = 'SAAParents';
@@ -442,7 +443,7 @@ export default function App() {
 
           <div className="text-center mt-6 space-x-4">
             <a href="#about" className="font-bold underline" style={{ color: NAVY }}>About the Santa Shop</a>
-            <a href="#" className="font-bold underline" style={{ color: NAVY }}>Pre-order form</a>
+            <a href="#" className="font-bold underline" style={{ color: NAVY }}>Ornaments & photos</a>
           </div>
           <Contact />
         </main>
@@ -508,7 +509,7 @@ export default function App() {
                 className="inline-block mt-1 rounded-xl px-4 py-2 font-extrabold text-white"
                 style={{ background: RED }}
               >
-                Pre-order now
+                Ornaments & photos info
               </a>
             </InfoCard>
 
@@ -552,7 +553,7 @@ export default function App() {
           </div>
 
           <a href="#" className="block text-center mt-6 font-bold underline" style={{ color: NAVY }}>
-            ← Back to the pre-order form
+            ← Back to ornaments & photos
           </a>
           <Contact />
         </main>
@@ -648,6 +649,30 @@ export default function App() {
           >
             Place another order
           </button>
+          <Contact />
+        </main>
+      </div>
+    );
+  }
+
+  // ---------- Online ordering closed ----------
+  if (ORDERS_CLOSED) {
+    return (
+      <div className="saa-body min-h-screen bg-[#FBF8F1] text-slate-800 pb-16">
+        <Styles />
+        <Header />
+        <main className="max-w-2xl mx-auto px-4">
+          <section className="-mt-6 relative bg-white rounded-2xl shadow-md border border-slate-200 p-6 text-center space-y-3">
+            <div className="rounded-xl px-4 py-3 text-white" style={{ background: RED }}>
+              <p className="saa-display text-2xl leading-tight">Online ordering is now closed</p>
+            </div>
+            <p className="saa-display text-2xl" style={{ color: NAVY }}>We still have a few ornaments left!</p>
+            <p className="text-lg">Ornaments and Photos with Santa can be purchased at the Santa Shop directly.</p>
+            <p className="text-lg font-bold" style={{ color: NAVY }}>Personalization will still be available.</p>
+          </section>
+          <a href="#about" className="block text-center mt-6 font-bold underline" style={{ color: NAVY }}>
+            About the Santa Shop
+          </a>
           <Contact />
         </main>
       </div>
